@@ -1,0 +1,2 @@
+This is a plain text file. It exists to check that the renderer rejects
+anything that is not a PDF.

@@ -1,0 +1,126 @@
+/* The forms inside app-auth-layout: sign in, sign up and the two password pages. */
+
+.auth-intro {
+    margin: 0 0 1.5em;
+    color: color-mix(in oklab, var(--color-text), transparent 25%);
+}
+
+.row-flex-container > .col-flex-container {
+    min-width: 0;
+}
+
+input:not([type="checkbox"]),
+select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.8em;
+    font-size: large;
+    line-height: 1.2;
+}
+
+select {
+    background-color: var(--primary-darkened);
+    border: var(--border-size) solid var(--color-border);
+    border-radius: var(--input-border-radius);
+    color: var(--color-text);
+}
+
+.error-message {
+    margin-top: 0.5em;
+    color: #c0262d;
+    font-weight: bold;
+}
+
+button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 0.8em;
+    background-color: var(--highlight3);
+    border: var(--border-size) solid var(--color-border);
+    border-radius: 5px;
+    color: var(--on-highlight3);
+    font-size: large;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: color-mix(in oklab, var(--highlight3), var(--hover-darken));
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.password-input {
+    position: relative;
+}
+
+.password-input input {
+    padding-right: 3em;
+}
+
+.password-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    right: 0.4em;
+    transform: translateY(-50%);
+    width: 2em;
+    height: 2em;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--highlight2);
+}
+
+.password-toggle:hover {
+    background: none;
+}
+
+.password-toggle .material-icons-outlined {
+    font-size: 1.35em;
+}
+
+.form-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5em;
+    font-size: large;
+}
+
+.form-options label {
+    display: flex;
+    align-items: center;
+    gap: 0.25em;
+}
+
+.account-prompt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.25em;
+    margin-top: 0.5em;
+    font-size: large;
+}
+
+.link-button {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--highlight2);
+    font-size: inherit;
+}
+
+.link-button:hover {
+    background: none;
+    text-decoration: underline;
+}

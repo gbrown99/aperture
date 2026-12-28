@@ -1,0 +1,30 @@
+<div class="card sessions-card col-flex-container">
+    <span class="card-title">Signed In Now</span>
+    <div class="sessions-container">
+        @for (user of users; track user.user_id; let last = $last) {
+            <div class="session-row row-flex-container align-items-center gap" [class.last]="last">
+                <div class="session-info col-flex-container grow">
+                    <span class="session-name">{{ user.name }}</span>
+                    <span class="session-email">{{ user.email }}</span>
+                </div>
+                <span class="session-time">Last active {{ user.last_active_at | date: 'MMM d, h:mm a' }}</span>
+                <button
+                    class="action-btn action-btn--sm action-btn--danger"
+                    type="button"
+                    [attr.aria-label]="'Sign out ' + user.name"
+                    (click)="forceLogout.emit(user.user_id)"
+                >
+                    Sign out
+                </button>
+            </div>
+        } @empty {
+            <div class="empty-state col-flex-container align-items-center">
+                <span class="material-icons-outlined empty-icon">sensors_off</span>
+                <span class="empty-title">Nobody is signed in</span>
+            </div>
+        }
+    </div>
+    @if (total > users.length) {
+        <span class="session-email">and {{ total - users.length }} more</span>
+    }
+</div>

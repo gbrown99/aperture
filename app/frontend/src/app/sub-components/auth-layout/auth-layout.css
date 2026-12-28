@@ -1,0 +1,91 @@
+.auth-layout {
+    display: grid;
+    grid-template-columns: 4fr 5fr;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    padding: 2em;
+    background: radial-gradient(
+        ellipse 110% 140% at 0% 50%,
+        var(--primary) 0%,
+        color-mix(in oklab, var(--primary), var(--highlight3) 20%) 40%,
+        var(--highlight3) 100%
+    );
+}
+
+.tagline {
+    margin: auto 0;
+    max-width: 24rem;
+    font-size: large;
+}
+
+.tagline p {
+    margin: 0;
+}
+
+.tagline .tagline-title {
+    margin-bottom: 0.3em;
+    font-size: clamp(2rem, 7vh, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.form-side {
+    display: flex;
+    box-sizing: border-box;
+    padding: 2em;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.form-column {
+    width: min(100%, 32.5rem);
+    margin: auto;
+    animation: appear 0.3s ease-out;
+}
+
+#formTitle {
+    margin: 0 0 0.15em;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .form-column {
+        animation: none;
+    }
+}
+
+@media (max-width: 800px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+    }
+
+    .panel {
+        padding: 1em 1.5em;
+    }
+
+    .tagline {
+        display: none;
+    }
+
+    .form-side {
+        padding: 2em 1.5em;
+    }
+
+    .form-column {
+        margin: 0 auto;
+    }
+}

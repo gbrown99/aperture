@@ -1,0 +1,3 @@
+# The same line endings on every computer, whatever Git is set to
+* text=auto eol=lf
+*.pdf binary

@@ -1,0 +1,50 @@
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# ── Angular / Node ───────────────────────────────────────────
+node_modules/
+dist/
+.angular/
+*.js.map
+
+# ── Environment & secrets ────────────────────────────────────
+.env
+.env.*
+*.env
+!*.example
+*.pem
+*.key
+*.p12
+
+# ── Docker ───────────────────────────────────────────────────
+tools/canvas/.seed-state
+tools/canvas/canvas-lms/
+
+# ── OS ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ──────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+
+app/backend/htmlcov/
+app/backend/.coverage
+app/omr/coverage/
+app/frontend/coverage/
+
+# Rebuilt locally with `make demo-data`.
+app/backend/data/demo_flows/*
+
+# Docker mounts the standard answer sheet here. CI copies it in.
+app/backend/data/standard_template/

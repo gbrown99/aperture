@@ -1,0 +1,16 @@
+<div class="auth-layout">
+    <div class="panel">
+        <app-site-identity size="85px" />
+        <div class="tagline">
+            <p class="tagline-title">Your one-stop shop for grading.</p>
+            <p>Scan, auto-grade and resolve re-grade requests in one place.</p>
+        </div>
+    </div>
+
+    <div class="form-side">
+        <div class="form-column">
+            <h1 id="formTitle">{{ heading() }}</h1>
+            <ng-content />
+        </div>
+    </div>
+</div>

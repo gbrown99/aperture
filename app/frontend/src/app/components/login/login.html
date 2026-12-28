@@ -1,0 +1,49 @@
+<app-auth-layout heading="Welcome back">
+    <p class="auth-intro">Sign in to continue.</p>
+
+    <form (ngSubmit)="signIn($event)">
+        <div class="col-flex-container mb-2">
+            <label for="email" class="mb-1 text-lg">Email</label>
+            <input id="email" type="email" [(ngModel)]="email" name="email" (input)="clearError()" autocomplete="email" placeholder="you@example.com">
+        </div>
+
+        <div class="col-flex-container mb-3">
+            <label for="password" class="mb-1 text-lg">Password</label>
+            <div class="password-input">
+                <input id="password" [type]="showPassword() ? 'text' : 'password'" [(ngModel)]="password" name="password" (input)="clearError()" autocomplete="current-password">
+                <button
+                    type="button"
+                    class="password-toggle"
+                    [attr.aria-pressed]="showPassword()"
+                    [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                    [title]="showPassword() ? 'Hide password' : 'Show password'"
+                    aria-controls="password"
+                    (click)="showPassword.set(!showPassword())">
+                    <span class="material-icons-outlined" aria-hidden="true">
+                        {{ showPassword() ? 'visibility_off' : 'visibility' }}
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <div class="form-options">
+            <label for="remember">
+                <input id="remember" type="checkbox" [(ngModel)]="rememberMe" name="rememberMe">
+                Remember me
+            </label>
+            <button type="button" (click)="navigateToForgotPassword()" class="link-button">Forgot your password?</button>
+        </div>
+
+        @if (errorMessage()) {
+            <div class="error-message text-lg">{{ errorMessage() }}</div>
+        }
+
+        <button type="submit" [disabled]="isLoading()" class="mb-2">
+            {{ isLoading() ? 'Signing in...' : 'Sign in' }}
+        </button>
+        <div class="account-prompt">
+            <span>Don't have an account?</span>
+            <button type="button" (click)="navigateToRegistration()" class="link-button">Create one.</button>
+        </div>
+    </form>
+</app-auth-layout>

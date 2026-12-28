@@ -1,0 +1,16 @@
+line-length = 100
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "T20"]
+ignore = [
+    "B008", # FastAPI's Depends() and File() belong in the defaults
+    "E501", # the formatter keeps code short, and long strings are left alone
+]
+
+[lint.per-file-ignores]
+"db/base.py" = ["F401"]                     # importing the models is the point
+"scripts/*" = ["E402", "T20"]               # they add the backend to sys.path first
+"seed.py" = ["E402", "T20"]
+"tests/*" = ["E402", "F811"]                # pytest fixtures are imported by name
+"tests/**/conftest.py" = ["F401"]

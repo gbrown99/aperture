@@ -1,0 +1,103 @@
+# What development and production share. The Makefile adds the other file and the settings.
+
+# Without a name, Docker would use this folder's, and "app" clashes with other projects.
+name: aperture
+
+# The backend and the migrations both need these. The addresses are the services below.
+x-backend-environment: &backend-environment
+  DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+  GARAGE_ENDPOINT_URL: http://garage-store:3900
+  GARAGE_REGION: garage
+  GARAGE_BUCKET_NAME: aperture-storage # nginx.conf has this name too
+  OMR_HOST: omr_service
+  OMR_PORT: "3000"
+
+services:
+  backend:
+    build: ./backend
+    stop_grace_period: 30s
+    environment: *backend-environment
+    volumes:
+      - ./omr/data/templates/standard_100:/app/data/standard_template:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    depends_on:
+      db:
+        condition: service_healthy
+      garage-store:
+        condition: service_healthy
+      omr_service:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    stop_grace_period: 10s
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  omr_service:
+    build: ./omr
+    stop_grace_period: 15s
+    environment:
+      OMR_ADMIN_KEY: ${OMR_ADMIN_KEY}
+    volumes:
+      - omr_data:/app/data
+    healthcheck:
+      test: ["CMD", "/build/omr", "health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  db:
+    image: postgres:16-alpine
+    stop_grace_period: 30s
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      retries: 5
+
+  garage-store:
+    image: dxflrs/garage:v2.3.0
+    # Sets itself up as a single server, with the key and the bucket below, on first start.
+    command: ["/garage", "server", "--single-node", "--default-bucket"]
+    stop_grace_period: 30s
+    environment:
+      GARAGE_CONFIG_FILE: /etc/garage.toml
+      GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET}
+      GARAGE_DEFAULT_ACCESS_KEY: ${GARAGE_ACCESS_KEY_ID}
+      GARAGE_DEFAULT_SECRET_KEY: ${GARAGE_SECRET_ACCESS_KEY}
+      GARAGE_DEFAULT_BUCKET: aperture-storage
+    volumes:
+      - ./garage.toml:/etc/garage.toml:ro
+      - garage_meta:/var/lib/garage/meta
+      - garage_data:/var/lib/garage/data
+    healthcheck:
+      test: ["CMD", "/garage", "status"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  postgres_data:
+  omr_data:
+  garage_meta:
+  garage_data:

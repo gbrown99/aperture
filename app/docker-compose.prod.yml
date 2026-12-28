@@ -1,0 +1,41 @@
+# Production: only the website's port is open, and everything starts again after a crash.
+services:
+  migrate:
+    build: ./backend
+    user: nobody
+    command: ["alembic", "upgrade", "head"]
+    env_file: .env.prod
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  backend:
+    user: nobody
+    env_file: .env.prod
+    environment:
+      DEBUG: "false"
+      # Very large scans go straight to storage, through the website's own address.
+      GARAGE_PUBLIC_ENDPOINT_URL: ${FRONTEND_ORIGIN}
+      # Take visitors' addresses from nginx. Nothing else can reach this container.
+      FORWARDED_ALLOW_IPS: "*"
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  frontend:
+    ports:
+      - "${APP_PORT:-80}:80"
+    restart: unless-stopped
+
+  omr_service:
+    restart: unless-stopped
+
+  db:
+    restart: unless-stopped
+
+  garage-store:
+    restart: unless-stopped
