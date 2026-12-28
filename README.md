@@ -8,7 +8,7 @@ Aperture is a web app for marking bubble-sheet exams. A professor designs the an
 
 It can also bring in courses and class lists from Canvas, and send the grades back.
 
-This was a group project, built by a team of six. [My part in it](#my-part-in-it) is further down.
+This is based on a group project that a team of six finished in August 2026. [My part in it](#my-part-in-it) is further down, along with what has changed since.
 
 ![An exam's results. Question 1 has two bubbles filled in, so it's waiting for someone to check it.](docs/screenshots/results.png)
 
